@@ -13,7 +13,11 @@
     restore: '支払い後はMacアプリに戻ってください。「契約・利用状況」の「復元コードを表示」で、買い替えに備えてコードを保管できます。',
     download: 'Mac版をダウンロード', plus: '早期利用者の無償特典', support: 'サポート', privacy: 'プライバシー',
     unavailable: '現在、購入の受付を開始していません。',
-    fromApp: 'カード不要の7日間トライアルはMacアプリから始められます。終了後、アプリで「月額1.49米ドルで続ける」を選んでください。',
+    openApp: 'Macアプリで購入手続きを開始', downloadLatest: '最新版のMacアプリをダウンロード',
+    fromApp: '利用するMacでアプリを開いてください。無料試用を始める前でも、試用中でも購入できます。アプリが開かない場合は最新版をダウンロードしてください。',
+    retry: '通信できませんでした。もう一度お試しください。',
+    limited: '短時間に複数の操作がありました。少し待ってからお試しください。',
+    existing: '手続き中または支払い済みの契約があります。Macアプリで「支払い状況を確認」を選んでください。',
     expired: 'この決済ページを利用できません。Macアプリからもう一度開いてください。すでにお支払いの場合は、アプリで「支払い状況を確認」を選んでください。',
     pending: '支払い確認を待っています。アプリに戻り「支払い状況を確認」を選ぶこともできます。',
     ready: '支払いを確認しました。Macアプリに戻ってください。',
@@ -21,7 +25,10 @@
     test: 'テスト決済',
   } : {
     unavailable: 'Purchases are not open yet.',
-    fromApp: 'Start your 7-day trial in the Mac app without entering payment details. After the trial ends, choose “Continue for US$1.49/Month” in the app.',
+    fromApp: 'Open the app on the Mac you want to use. You can subscribe before, during, or after the free trial. If the app does not open, download the latest version.',
+    retry: 'Could not connect. Please try again.',
+    limited: 'Too many attempts. Please wait a little and try again.',
+    existing: 'A purchase is already in progress or completed. Choose Check Purchase Status in the Mac app.',
     expired: 'This checkout is unavailable. Open it again from the Mac app. If you already paid, choose Check Purchase Status in the Mac app.',
     pending: 'We’re checking your payment. You can also choose Check Purchase Status in the Mac app.',
     ready: 'Your payment is confirmed. Return to the Mac app.',
@@ -36,20 +43,38 @@
   }
   const api = location.hostname === '127.0.0.1' ? location.origin : 'https://purchase.tappointer.com';
   const version = '2026-11-21';
-  const token = new URLSearchParams(location.hash.slice(1)).get('checkout');
-  if (token) history.replaceState(null, '', location.pathname + location.search);
+  const stateKey = 'tapPointerCheckout';
+  const validToken = value => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value);
+  const fragment = new URLSearchParams(location.hash.slice(1));
   const checkoutId = query.get('session_id') ?? history.state?.checkoutId;
+  let token = fragment.has('checkout') ? fragment.get('checkout') : history.state?.checkoutToken;
+
+  // Stripe cancellation returns to a new history entry in the same tab.
+  if (!token && query.get('canceled') === '1') {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(stateKey));
+      if (saved?.expiresAt > Date.now()) token = saved.token;
+    } catch { /* The app link also works when browser storage is disabled. */ }
+  }
+  const cleanURL = location.pathname + location.search;
+  if (fragment.has('checkout') || validToken(token)) {
+    history.replaceState(validToken(token) ? { checkoutToken: token } : {}, '', cleanURL);
+  }
+  function forgetToken() {
+    try { sessionStorage.removeItem(stateKey); } catch { /* Storage is optional. */ }
+    history.replaceState({}, '', cleanURL);
+  }
   const byId = id => document.getElementById(id);
 
   async function get(path, options) {
     const response = await fetch(api + path, { ...options, signal: AbortSignal.timeout(8000) });
-    if (!response.ok) throw new Error('Purchase request failed');
+    if (!response.ok) throw Object.assign(new Error('Purchase request failed'), { status: response.status });
     return response.json();
   }
 
   async function offer() {
     const label = byId('offer-status');
-    if (!/^[A-Za-z0-9_-]{43}$/.test(token ?? '')) {
+    if (!validToken(token)) {
       label.textContent = strings.fromApp;
       return;
     }
@@ -58,6 +83,7 @@
       if (data.termsVersion !== version || data.price !== 149 || data.currency !== 'usd' || data.interval !== 'month') {
         throw new Error('Invalid offer');
       }
+      byId('app-actions').hidden = true;
       byId('consent-form').hidden = false;
       label.textContent = data.test ? strings.test : '';
     } catch {
@@ -77,14 +103,28 @@
       });
       const url = new URL(data.url);
       if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw new Error('Invalid checkout');
+      try {
+        sessionStorage.setItem(stateKey, JSON.stringify({ token, expiresAt: Date.now() + 15 * 60_000 }));
+      } catch { /* Checkout itself does not require browser storage. */ }
       location.assign(url.href);
-    } catch {
-      byId('offer-status').textContent = strings.expired;
+    } catch (error) {
+      const label = byId('offer-status');
+      if (error.status === 403 || error.status === 400) {
+        forgetToken();
+        byId('consent-form').hidden = true;
+        byId('app-actions').hidden = false;
+        label.textContent = strings.expired;
+      } else {
+        label.textContent = error.status === 409 ? strings.existing : error.status === 429 ? strings.limited : strings.retry;
+      }
       button.disabled = false;
     }
   });
 
+  window.addEventListener('pageshow', () => { byId('checkout').disabled = false; });
+
   async function confirm() {
+    forgetToken();
     byId('offer').hidden = true;
     byId('confirmation').hidden = false;
     query.delete('session_id');

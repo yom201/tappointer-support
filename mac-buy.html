@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Subscribe to Tap Pointer for Mac</title>
   <link rel="stylesheet" href="mac-lp.css">
-  <script src="mac-buy.js" defer></script>
+  <script src="mac-buy.js?v=2" defer></script>
   <style>
     .purchase { min-height: 100vh; padding: clamp(24px, 6vw, 72px) 18px; }
     .purchase-card { width: 100%; max-width: 620px; margin: auto; padding: clamp(18px, 5vw, 36px);
@@ -45,6 +45,10 @@
         <button id="checkout" type="submit" class="checkout" data-copy="checkout">Continue to Stripe Checkout</button>
       </form>
       <p id="offer-status" role="status"></p>
+      <div id="app-actions">
+        <a class="checkout" href="tappointer://subscribe" data-copy="openApp">Start checkout in the Mac app</a>
+        <p><a href="https://license.tappointer.com/download/mac" data-copy="downloadLatest">Download the latest Mac app</a></p>
+      </div>
     </section>
     <section id="confirmation" hidden>
       <h1 data-copy="confirmationTitle">Your Mac subscription</h1>
