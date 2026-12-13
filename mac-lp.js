@@ -18,7 +18,7 @@
       this.c = canvas;
       this.ctx = canvas.getContext('2d');
       this.o = Object.assign({
-        color: COLORS.green, size: 110, duration: 1.2, left: 'ripple', right: 'ripple',
+        color: COLORS.green, rightColor: COLORS.blue, size: 110, duration: 1.2, left: 'ripple', right: 'ripple',
         trail: true, trailWidth: 6, keepTrail: false, follow: false, followSize: 64,
         followOpacity: 0.22, cursor: true, ref: 1000,
       }, options);
@@ -48,16 +48,20 @@
       this.ctx.setTransform(d, 0, 0, d, 0, 0);
     }
 
+    colorFor(button) {
+      return button === 'R' ? this.o.rightColor : this.o.color;
+    }
+
     click(button) {
       if (this.o.keepTrail) this.trails = [];
       if ((button === 'R' ? this.o.right : this.o.left) === 'none') return;
-      this.effects.push({ x: this.pos.x, y: this.pos.y, t: now(), b: button });
+      this.effects.push({ x: this.pos.x, y: this.pos.y, t: now(), b: button, color: this.colorFor(button) });
     }
 
     down(button) {
       this.click(button);
       if (!this.o.trail) return;
-      this.dragging = { pts: [{ x: this.pos.x, y: this.pos.y, t: now() }], done: false };
+      this.dragging = { color: this.colorFor(button), pts: [{ x: this.pos.x, y: this.pos.y, t: now() }], done: false };
       this.trails.push(this.dragging);
     }
 
@@ -95,7 +99,7 @@
         ctx.lineWidth = Math.max(1, o.trailWidth * k);
         for (let i = 1; i < pts.length; i++) {
           const a = o.keepTrail ? 0.9 : 0.9 * (1 - (t - pts[i].t) / life);
-          ctx.strokeStyle = rgba(o.color, a);
+          ctx.strokeStyle = rgba(tr.color, a);
           ctx.beginPath();
           ctx.moveTo(pts[i - 1].x * w, pts[i - 1].y * h);
           ctx.lineTo(pts[i].x * w, pts[i].y * h);
@@ -125,22 +129,22 @@
         ctx.setLineDash(e.b === 'R' ? [Math.max(4, 7 * k), Math.max(3, 5 * k)] : []);
         if (style === 'ripple') {
           ctx.lineWidth = Math.max(2, 4 * k);
-          ctx.strokeStyle = rgba(o.color, fade);
+          ctx.strokeStyle = rgba(e.color, fade);
           ctx.beginPath();
           ctx.arc(x, y, (d / 2) * (0.2 + 0.8 * easeOut(p)), 0, Math.PI * 2);
           ctx.stroke();
-          ctx.fillStyle = rgba(o.color, 0.42 * fade);
+          ctx.fillStyle = rgba(e.color, 0.42 * fade);
           ctx.beginPath();
           ctx.arc(x, y, d * 0.16, 0, Math.PI * 2);
           ctx.fill();
         } else {
           const r = d * 0.2;
-          ctx.fillStyle = rgba(o.color, 0.45 * fade);
+          ctx.fillStyle = rgba(e.color, 0.45 * fade);
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
           ctx.fill();
           ctx.lineWidth = Math.max(1.5, 2.5 * k);
-          ctx.strokeStyle = rgba(o.color, fade);
+          ctx.strokeStyle = rgba(e.color, fade);
           ctx.stroke();
           if (style === 'labeledCircle') {
             ctx.setLineDash([]);
@@ -312,8 +316,12 @@
       } else {
         el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
           el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-          play.o[key] = key === 'color' ? COLORS[b.dataset.v] : b.dataset.v;
-          if (key === 'color') document.querySelectorAll('canvas.fx').forEach(c => { if (fxByName[c.dataset.demo]) fxByName[c.dataset.demo].o.color = COLORS[b.dataset.v]; });
+          if (key === 'color' || key === 'rightColor') {
+            play.o[key] = COLORS[b.dataset.v];
+            play.click(key === 'rightColor' ? 'R' : 'L');
+          } else {
+            play.o[key] = b.dataset.v;
+          }
         }));
       }
     });

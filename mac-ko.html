@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>소리와 클릭 효과를 담는 Mac 화면 녹화 | Tap Pointer</title>
-  <meta name="description" content="마이크와 시스템 오디오, 카메라를 포함해 Mac 화면을 녹화하세요. 화면을 확대하고, 불필요한 구간을 잘라내거나 민감한 부분을 가린 뒤 MP4로 공유할 수 있습니다.">
+  <meta name="description" content="Mac 화면을 소리와 카메라 영상까지 함께 녹화하세요. 왼쪽과 오른쪽 클릭을 색으로 구분하고 자막과 이미지를 넣은 뒤 프로젝트를 저장하거나 MP4로 내보내세요.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tappointer.com/mac-ko.html">
   <link rel="alternate" hreflang="en" href="https://tappointer.com/mac.html">
@@ -18,11 +18,11 @@
   <link rel="icon" type="image/png" href="assets/brand/mac-app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="소리와 클릭 효과를 담는 Mac 화면 녹화 | Tap Pointer">
-  <meta property="og:description" content="마이크와 시스템 오디오, 카메라를 포함해 Mac 화면을 녹화하세요. 화면을 확대하고, 불필요한 구간을 잘라내거나 민감한 부분을 가린 뒤 MP4로 공유할 수 있습니다.">
+  <meta property="og:description" content="Mac 화면을 소리와 카메라 영상까지 함께 녹화하세요. 왼쪽과 오른쪽 클릭을 색으로 구분하고 자막과 이미지를 넣은 뒤 프로젝트를 저장하거나 MP4로 내보내세요.">
   <meta property="og:url" content="https://tappointer.com/mac-ko.html">
   <meta property="og:image" content="https://tappointer.com/assets/screenshots/mac-pointer-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="mac-lp.css?v=20261122-editor-preview">
+  <link rel="stylesheet" href="mac-lp.css?v=20261213-click-colors">
   <script id="software-app" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "url": "https://tappointer.com/mac.html",
   "mainEntityOfPage": "https://tappointer.com/mac-ko.html",
   "inLanguage": "ko",
-  "description": "마이크와 시스템 오디오, 카메라를 포함해 Mac 화면을 녹화하세요. 화면을 확대하고, 불필요한 구간을 잘라내거나 민감한 부분을 가린 뒤 MP4로 공유할 수 있습니다.",
+  "description": "Mac 화면을 소리와 카메라 영상까지 함께 녹화하세요. 왼쪽과 오른쪽 클릭을 색으로 구분하고 자막과 이미지를 넣은 뒤 프로젝트를 저장하거나 MP4로 내보내세요.",
   "image": "https://tappointer.com/assets/screenshots/mac-pointer-en.jpg",
   "operatingSystem": "macOS 15 or later",
   "applicationCategory": "MultimediaApplication",
@@ -64,7 +64,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="h-hero">Mac 화면 녹화, <span class="grad">소리까지</span></h1>
-          <p class="lead">마이크와 시스템 소리를 녹음하면서 커서, 클릭, 드래그를 강조하세요. 효과를 영상에 담아 저장할 수 있습니다. 이제 카메라 영상도 녹화에 넣을 수 있습니다.</p>
+          <p class="lead">왼쪽과 오른쪽 클릭을 서로 다른 색으로 표시하고 목소리와 Mac에서 재생되는 소리를 함께 녹화하세요. 자막과 이미지를 추가한 뒤 프로젝트를 저장해 나중에 편집을 이어갈 수 있습니다.</p>
           <div class="chips">
             <span class="chip" style="--c: var(--cyan)"><i></i>포인터 스포트라이트</span>
             <span class="chip" style="--c: var(--green)"><i></i>클릭 효과</span>
@@ -81,6 +81,7 @@
           <p class="note"><a class="guide-link" href="#start">iOS 앱을 구매할 필요가 없습니다. 카드 없이 7일간 무료로 체험하세요.</a></p>
           <p class="note req">macOS 15 이상 · Apple 실리콘 및 Intel</p>
           <div class="hero-feature-links">
+            <a class="guide-link" href="#edit">녹화 영상에 자막과 이미지 추가하기</a>
             <a class="guide-link" href="#recording-guide">녹화 단계 보기</a>
             <a class="guide-link" href="#claude-cursor">Claude용 Chrome 확장 프로그램 보기</a>
           </div>
@@ -144,23 +145,23 @@
         </div>
         <div class="styles">
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">물결 + 반투명 원</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">반투명 원</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">L/R 표시 원</div>
           </article>
         </div>
         <div class="legend center reveal" style="justify-content:center">
-          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3"/></svg>왼쪽 클릭: 실선 테두리</span>
+          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#30d158" stroke-width="3"/></svg>왼쪽 클릭: 실선 테두리</span>
           <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="5 4"/></svg>오른쪽 클릭: 점선 테두리</span>
         </div>
-        <p class="note center">왼쪽과 오른쪽 클릭 효과를 따로 설정할 수 있습니다. 한쪽 효과만 끄는 것도 가능합니다.</p>
+        <p class="note center">왼쪽 클릭은 초록색, 오른쪽 클릭은 파란색처럼 색상과 효과를 따로 지정할 수 있습니다. 한쪽 효과만 끌 수도 있습니다.</p>
       </div>
     </section>
 
@@ -170,7 +171,7 @@
         <div class="center reveal">
           <span class="kicker">직접 체험</span>
           <h2 class="h-sec">나만의 설정으로. <span class="grad">여기서 체험하세요.</span></h2>
-          <p class="lead">설정을 바꾼 뒤 화면에서 클릭, 오른쪽 클릭 또는 드래그해 보세요.</p>
+          <p class="lead">두 버튼의 색상을 고른 뒤 예시 화면에서 왼쪽 클릭, 오른쪽 클릭, 드래그를 해 보세요.</p>
         </div>
         <div class="play">
           <div class="mac reveal">
@@ -191,10 +192,19 @@
 
           <form class="panel reveal" onsubmit="return false">
             <div class="ctl">
-              <span class="lbl">색상</span>
-              <div class="swatches" data-ctl="color" role="group" aria-label="색상">
+              <span class="lbl">왼쪽 클릭 색상</span>
+              <div class="swatches" data-ctl="color" role="group" aria-label="왼쪽 클릭 색상">
                 <button type="button" data-v="green" style="--c:#30d158" aria-pressed="true" aria-label="초록"></button>
                 <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="false" aria-label="파랑"></button>
+                <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="빨강"></button>
+                <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="노랑"></button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="lbl">오른쪽 클릭 색상</span>
+              <div class="swatches" data-ctl="rightColor" role="group" aria-label="오른쪽 클릭 색상">
+                <button type="button" data-v="green" style="--c:#30d158" aria-pressed="false" aria-label="초록"></button>
+                <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="true" aria-label="파랑"></button>
                 <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="빨강"></button>
                 <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="노랑"></button>
               </div>
@@ -365,7 +375,7 @@
     <section id="edit" class="feature-edit" aria-labelledby="edit-heading">
       <div class="wrap">
         <h2 id="edit-heading" class="h-sec">공유하기 전에 녹화 영상 편집</h2>
-        <p class="lead">녹화 편집 기능에서 영상을 열고 완성본을 별도의 MP4로 저장하세요.</p>
+        <p class="lead">녹화 편집에서 자막과 이미지를 추가하고 별도의 MP4로 저장하세요. 프로젝트를 저장하면 나중에 이어서 편집할 수 있습니다.</p>
         <div class="feature-details">
           <article class="feature-card">
             <h3>필요 없는 구간 잘라내기</h3>
@@ -454,6 +464,6 @@
       </nav>
     </div>
   </footer>
-  <script src="mac-lp.js?v=20261122-features" defer></script>
+  <script src="mac-lp.js?v=20261213-click-colors" defer></script>
 </body>
 </html>

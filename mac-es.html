@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grabador de pantalla para Mac con audio y efectos de clic | Tap Pointer</title>
-  <meta name="description" content="Graba la pantalla del Mac con micrófono, audio del sistema y cámara. Amplía detalles, recorta fragmentos y oculta información antes de compartir el MP4.">
+  <meta name="description" content="Graba la pantalla del Mac con audio y cámara. Distingue los clics por el color, añade texto e imágenes, guarda el proyecto y exporta el vídeo en MP4.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tappointer.com/mac-es.html">
   <link rel="alternate" hreflang="en" href="https://tappointer.com/mac.html">
@@ -18,11 +18,11 @@
   <link rel="icon" type="image/png" href="assets/brand/mac-app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Grabador de pantalla para Mac con audio y efectos de clic | Tap Pointer">
-  <meta property="og:description" content="Graba la pantalla del Mac con micrófono, audio del sistema y cámara. Amplía detalles, recorta fragmentos y oculta información antes de compartir el MP4.">
+  <meta property="og:description" content="Graba la pantalla del Mac con audio y cámara. Distingue los clics por el color, añade texto e imágenes, guarda el proyecto y exporta el vídeo en MP4.">
   <meta property="og:url" content="https://tappointer.com/mac-es.html">
   <meta property="og:image" content="https://tappointer.com/assets/screenshots/mac-pointer-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="mac-lp.css?v=20261122-editor-preview">
+  <link rel="stylesheet" href="mac-lp.css?v=20261213-click-colors">
   <script id="software-app" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "url": "https://tappointer.com/mac.html",
   "mainEntityOfPage": "https://tappointer.com/mac-es.html",
   "inLanguage": "es",
-  "description": "Graba la pantalla del Mac con micrófono, audio del sistema y cámara. Amplía detalles, recorta fragmentos y oculta información antes de compartir el MP4.",
+  "description": "Graba la pantalla del Mac con audio y cámara. Distingue los clics por el color, añade texto e imágenes, guarda el proyecto y exporta el vídeo en MP4.",
   "image": "https://tappointer.com/assets/screenshots/mac-pointer-en.jpg",
   "operatingSystem": "macOS 15 or later",
   "applicationCategory": "MultimediaApplication",
@@ -64,7 +64,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="h-hero">Grabador de pantalla para Mac <span class="grad">con audio</span></h1>
-          <p class="lead">Graba el micrófono y el audio del sistema mientras resaltas el cursor, los clics y el arrastre. Guarda la grabación con los efectos incluidos. Ahora también puedes superponer la imagen de tu cámara.</p>
+          <p class="lead">Distingue los clics izquierdo y derecho por el color mientras grabas tu voz y el audio del Mac. Añade texto e imágenes y guarda el proyecto para seguir editándolo más tarde.</p>
           <div class="chips">
             <span class="chip" style="--c: var(--cyan)"><i></i>Foco en el puntero</span>
             <span class="chip" style="--c: var(--green)"><i></i>Efectos de clic</span>
@@ -81,6 +81,7 @@
           <p class="note"><a class="guide-link" href="#start">No necesitas comprar la app de iOS. Pruébala 7 días sin tarjeta.</a></p>
           <p class="note req">macOS 15 o posterior · Apple silicon e Intel</p>
           <div class="hero-feature-links">
+            <a class="guide-link" href="#edit">Añadir texto e imágenes a la grabación</a>
             <a class="guide-link" href="#recording-guide">Ver cómo grabar la pantalla</a>
             <a class="guide-link" href="#claude-cursor">Ver la extensión de Chrome para Claude</a>
           </div>
@@ -144,23 +145,23 @@
         </div>
         <div class="styles">
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">Onda + círculo translúcido</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">Círculo translúcido</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">Círculo con L/R</div>
           </article>
         </div>
         <div class="legend center reveal" style="justify-content:center">
-          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3"/></svg>Clic izquierdo: contorno continuo</span>
+          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#30d158" stroke-width="3"/></svg>Clic izquierdo: contorno continuo</span>
           <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="5 4"/></svg>Clic derecho: contorno discontinuo</span>
         </div>
-        <p class="note center">Configura los efectos de los clics izquierdo y derecho por separado. Puedes desactivar el efecto de cualquiera de los botones.</p>
+        <p class="note center">Elige un color y un efecto para cada botón. Prueba el verde para el clic izquierdo y el azul para el derecho, o desactiva el efecto de uno de los botones.</p>
       </div>
     </section>
 
@@ -170,7 +171,7 @@
         <div class="center reveal">
           <span class="kicker">Pruébalo en vivo</span>
           <h2 class="h-sec">A tu manera. <span class="grad">Pruébalo aquí.</span></h2>
-          <p class="lead">Cambia los ajustes y luego haz clic, clic derecho o arrastra en la pantalla.</p>
+          <p class="lead">Elige un color para cada botón. En la pantalla de ejemplo, haz clic con el botón izquierdo o derecho, o arrastra el puntero.</p>
         </div>
         <div class="play">
           <div class="mac reveal">
@@ -191,10 +192,19 @@
 
           <form class="panel reveal" onsubmit="return false">
             <div class="ctl">
-              <span class="lbl">Color</span>
-              <div class="swatches" data-ctl="color" role="group" aria-label="Color">
+              <span class="lbl">Color del clic izquierdo</span>
+              <div class="swatches" data-ctl="color" role="group" aria-label="Color del clic izquierdo">
                 <button type="button" data-v="green" style="--c:#30d158" aria-pressed="true" aria-label="Verde"></button>
                 <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="false" aria-label="Azul"></button>
+                <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="Rojo"></button>
+                <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="Amarillo"></button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="lbl">Color del clic derecho</span>
+              <div class="swatches" data-ctl="rightColor" role="group" aria-label="Color del clic derecho">
+                <button type="button" data-v="green" style="--c:#30d158" aria-pressed="false" aria-label="Verde"></button>
+                <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="true" aria-label="Azul"></button>
                 <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="Rojo"></button>
                 <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="Amarillo"></button>
               </div>
@@ -365,7 +375,7 @@
     <section id="edit" class="feature-edit" aria-labelledby="edit-heading">
       <div class="wrap">
         <h2 id="edit-heading" class="h-sec">Deja la grabación lista para compartir</h2>
-        <p class="lead">Abre un vídeo en el editor de grabaciones y guarda el resultado como un MP4 independiente.</p>
+        <p class="lead">Añade texto e imágenes al editar la grabación y exporta el resultado como un MP4 independiente. Guarda el proyecto para seguir editándolo más tarde.</p>
         <div class="feature-details">
           <article class="feature-card">
             <h3>Recorta los fragmentos innecesarios</h3>
@@ -454,6 +464,6 @@
       </nav>
     </div>
   </footer>
-  <script src="mac-lp.js?v=20261122-features" defer></script>
+  <script src="mac-lp.js?v=20261213-click-colors" defer></script>
 </body>
 </html>

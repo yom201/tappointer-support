@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mac 螢幕錄影含聲音與滑鼠點擊效果 | Tap Pointer</title>
-  <meta name="description" content="錄製 Mac 螢幕時收錄麥克風與系統音訊，並疊加相機畫面。放大畫面細節、剪掉多餘片段或遮住敏感資訊，最後匯出 MP4。">
+  <meta name="description" content="在 Mac 上錄製螢幕、聲音與攝影機畫面。用不同顏色標示左右鍵點按，加入字幕和圖片，再儲存專案或匯出 MP4。">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tappointer.com/mac-zh-hant.html">
   <link rel="alternate" hreflang="en" href="https://tappointer.com/mac.html">
@@ -18,11 +18,11 @@
   <link rel="icon" type="image/png" href="assets/brand/mac-app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mac 螢幕錄影含聲音與滑鼠點擊效果 | Tap Pointer">
-  <meta property="og:description" content="錄製 Mac 螢幕時收錄麥克風與系統音訊，並疊加相機畫面。放大畫面細節、剪掉多餘片段或遮住敏感資訊，最後匯出 MP4。">
+  <meta property="og:description" content="在 Mac 上錄製螢幕、聲音與攝影機畫面。用不同顏色標示左右鍵點按，加入字幕和圖片，再儲存專案或匯出 MP4。">
   <meta property="og:url" content="https://tappointer.com/mac-zh-hant.html">
   <meta property="og:image" content="https://tappointer.com/assets/screenshots/mac-pointer-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="mac-lp.css?v=20261122-editor-preview">
+  <link rel="stylesheet" href="mac-lp.css?v=20261213-click-colors">
   <script id="software-app" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "url": "https://tappointer.com/mac.html",
   "mainEntityOfPage": "https://tappointer.com/mac-zh-hant.html",
   "inLanguage": "zh-Hant",
-  "description": "錄製 Mac 螢幕時收錄麥克風與系統音訊，並疊加相機畫面。放大畫面細節、剪掉多餘片段或遮住敏感資訊，最後匯出 MP4。",
+  "description": "在 Mac 上錄製螢幕、聲音與攝影機畫面。用不同顏色標示左右鍵點按，加入字幕和圖片，再儲存專案或匯出 MP4。",
   "image": "https://tappointer.com/assets/screenshots/mac-pointer-en.jpg",
   "operatingSystem": "macOS 15 or later",
   "applicationCategory": "MultimediaApplication",
@@ -64,7 +64,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="h-hero">Mac 螢幕錄影，<span class="grad">連聲音一起錄</span></h1>
-          <p class="lead">收錄麥克風與系統聲音，同時強調滑鼠游標、點擊和拖移。錄影檔會保留這些效果。現在也能在錄影中疊加你的相機畫面。</p>
+          <p class="lead">用不同顏色標示滑鼠左右鍵，同時錄下旁白和 Mac 播放的聲音。加入字幕和圖片，儲存專案後隨時都能繼續編輯。</p>
           <div class="chips">
             <span class="chip" style="--c: var(--cyan)"><i></i>指標聚光圈</span>
             <span class="chip" style="--c: var(--green)"><i></i>點擊效果</span>
@@ -81,6 +81,7 @@
           <p class="note"><a class="guide-link" href="#start">無需購買 iOS 版。 免填信用卡資料，免費試用 7 天。</a></p>
           <p class="note req">macOS 15 或以上 · 支援 Apple 晶片與 Intel</p>
           <div class="hero-feature-links">
+            <a class="guide-link" href="#edit">在影片中加入字幕和圖片</a>
             <a class="guide-link" href="#recording-guide">查看錄影步驟</a>
             <a class="guide-link" href="#claude-cursor">查看 Claude 專用的 Chrome 擴充功能</a>
           </div>
@@ -144,23 +145,23 @@
         </div>
         <div class="styles">
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">波紋＋半透明圓</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">半透明圓</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">標示 L/R 的圓</div>
           </article>
         </div>
         <div class="legend center reveal" style="justify-content:center">
-          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3"/></svg>左鍵：實線外框</span>
+          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#30d158" stroke-width="3"/></svg>左鍵：實線外框</span>
           <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="5 4"/></svg>右鍵：虛線外框</span>
         </div>
-        <p class="note center">左鍵和右鍵的點擊特效可分開設定，也可只關閉其中一個按鍵的特效。</p>
+        <p class="note center">左右鍵可分別設定顏色和特效，例如左鍵用綠色、右鍵用藍色。也可以只關閉其中一個按鍵的特效。</p>
       </div>
     </section>
 
@@ -170,7 +171,7 @@
         <div class="center reveal">
           <span class="kicker">即時體驗</span>
           <h2 class="h-sec">依你的喜好設定。<span class="grad">在這裡試試看。</span></h2>
-          <p class="lead">調整設定後，在畫面上按一下、按右鍵或拖移試試看。</p>
+          <p class="lead">選好左右鍵的顏色後，在示範畫面中試試點按左鍵、右鍵或拖移。</p>
         </div>
         <div class="play">
           <div class="mac reveal">
@@ -191,10 +192,19 @@
 
           <form class="panel reveal" onsubmit="return false">
             <div class="ctl">
-              <span class="lbl">顏色</span>
-              <div class="swatches" data-ctl="color" role="group" aria-label="顏色">
+              <span class="lbl">左鍵點按顏色</span>
+              <div class="swatches" data-ctl="color" role="group" aria-label="左鍵點按顏色">
                 <button type="button" data-v="green" style="--c:#30d158" aria-pressed="true" aria-label="綠色"></button>
                 <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="false" aria-label="藍色"></button>
+                <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="紅色"></button>
+                <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="黃色"></button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="lbl">右鍵點按顏色</span>
+              <div class="swatches" data-ctl="rightColor" role="group" aria-label="右鍵點按顏色">
+                <button type="button" data-v="green" style="--c:#30d158" aria-pressed="false" aria-label="綠色"></button>
+                <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="true" aria-label="藍色"></button>
                 <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="紅色"></button>
                 <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="黃色"></button>
               </div>
@@ -365,7 +375,7 @@
     <section id="edit" class="feature-edit" aria-labelledby="edit-heading">
       <div class="wrap">
         <h2 id="edit-heading" class="h-sec">分享前先整理錄影</h2>
-        <p class="lead">用錄影編輯功能開啟影片，完成後另存成一個 MP4。</p>
+        <p class="lead">編輯錄影時可加入字幕和圖片，並另外匯出 MP4。儲存專案後，隨時都能重新開啟繼續編輯。</p>
         <div class="feature-details">
           <article class="feature-card">
             <h3>剪掉不需要的片段</h3>
@@ -454,6 +464,6 @@
       </nav>
     </div>
   </footer>
-  <script src="mac-lp.js?v=20261122-features" defer></script>
+  <script src="mac-lp.js?v=20261213-click-colors" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Macの画面録画を音声付きで、クリックも見える | Tap Pointer</title>
-  <meta name="description" content="Macの画面をマイク・システム音声・カメラと一緒に録画。画面ズームで細部を見せ、録画の不要区間をカットしたり、指定範囲を目隠ししたりできます。">
+  <meta name="description" content="Macの画面を音声・カメラ映像と一緒に録画。左右のクリックを色分けし、テロップや画像を追加。編集の途中でプロジェクトを保存し、完成した動画をMP4で書き出せます。">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tappointer.com/mac-ja.html">
   <link rel="alternate" hreflang="en" href="https://tappointer.com/mac.html">
@@ -18,11 +18,11 @@
   <link rel="icon" type="image/png" href="assets/brand/mac-app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Macの画面録画を音声付きで、クリックも見える | Tap Pointer">
-  <meta property="og:description" content="Macの画面をマイク・システム音声・カメラと一緒に録画。画面ズームで細部を見せ、録画の不要区間をカットしたり、指定範囲を目隠ししたりできます。">
+  <meta property="og:description" content="Macの画面を音声・カメラ映像と一緒に録画。左右のクリックを色分けし、テロップや画像を追加。編集の途中でプロジェクトを保存し、完成した動画をMP4で書き出せます。">
   <meta property="og:url" content="https://tappointer.com/mac-ja.html">
   <meta property="og:image" content="https://tappointer.com/assets/screenshots/mac-pointer-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="mac-lp.css?v=20261122-editor-preview">
+  <link rel="stylesheet" href="mac-lp.css?v=20261213-click-colors">
   <script id="software-app" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "url": "https://tappointer.com/mac.html",
   "mainEntityOfPage": "https://tappointer.com/mac-ja.html",
   "inLanguage": "ja",
-  "description": "Macの画面をマイク・システム音声・カメラと一緒に録画。画面ズームで細部を見せ、録画の不要区間をカットしたり、指定範囲を目隠ししたりできます。",
+  "description": "Macの画面を音声・カメラ映像と一緒に録画。左右のクリックを色分けし、テロップや画像を追加。編集の途中でプロジェクトを保存し、完成した動画をMP4で書き出せます。",
   "image": "https://tappointer.com/assets/screenshots/mac-pointer-en.jpg",
   "operatingSystem": "macOS 15 or later",
   "applicationCategory": "MultimediaApplication",
@@ -64,7 +64,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="h-hero"><span class="phrase">Macの画面を</span><br><span class="grad phrase">音声付きで録画</span></h1>
-          <p class="lead">マイクとシステム音声を録音しながら、カーソル・クリック・ドラッグを強調。演出を含めて録画に残せます。<span class="phrase">カメラ映像も</span><span class="phrase">重ねられるようになりました。</span></p>
+          <p class="lead">左クリックと右クリックを色分けして、声やMacの再生音と一緒に録画。テロップや画像を加え、プロジェクトを保存して後から編集を続けられます。</p>
           <div class="chips">
             <span class="chip" style="--c: var(--cyan)"><i></i>常時追従</span>
             <span class="chip" style="--c: var(--green)"><i></i>クリック演出</span>
@@ -81,6 +81,7 @@
           <p class="note"><a class="guide-link" href="#start"><span class="phrase">iOS版の購入は不要。</span> <span class="phrase">カードなしで7日間無料。</span></a></p>
           <p class="note req">macOS 15以降 · AppleシリコンとIntelのMacに対応</p>
           <div class="hero-feature-links">
+            <a class="guide-link" href="#edit">録画にテロップや画像を加える</a>
             <a class="guide-link" href="#recording-guide">音声付きの録画手順を見る</a>
             <a class="guide-link" href="#claude-cursor">Claude用のChrome拡張を見る</a>
           </div>
@@ -144,23 +145,23 @@
         </div>
         <div class="styles">
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>左</span><span>右</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>左</span><span>右</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">波紋＋半透明の中心円</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>左</span><span>右</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>左</span><span>右</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">半透明の円のみ</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>左</span><span>右</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>左</span><span>右</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">L／R付きの円</div>
           </article>
         </div>
         <div class="legend center reveal" style="justify-content:center">
-          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3"/></svg>左クリック：実線の輪郭</span>
+          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#30d158" stroke-width="3"/></svg>左クリック：実線の輪郭</span>
           <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="5 4"/></svg>右クリック：破線の輪郭</span>
         </div>
-        <p class="note center">左クリックと右クリックで別々の演出を選べます。片方だけ演出をオフにすることもできます。</p>
+        <p class="note center">左クリックは緑、右クリックは青など、色と演出を左右別々に設定できます。片方の演出だけをオフにもできます。</p>
       </div>
     </section>
 
@@ -170,7 +171,7 @@
         <div class="center reveal">
           <span class="kicker">その場で試せる</span>
           <h2 class="h-sec">自分好みに。<span class="grad">ここで試せます。</span></h2>
-          <p class="lead">設定を変えてから、画面の上でクリック・右クリック・ドラッグしてください。</p>
+          <p class="lead">左右の色を選んで、見本の画面でクリック、右クリック、ドラッグを試してください。</p>
         </div>
         <div class="play">
           <div class="mac reveal">
@@ -191,10 +192,19 @@
 
           <form class="panel reveal" onsubmit="return false">
             <div class="ctl">
-              <span class="lbl">色</span>
-              <div class="swatches" data-ctl="color" role="group" aria-label="色">
+              <span class="lbl">左クリックの色</span>
+              <div class="swatches" data-ctl="color" role="group" aria-label="左クリックの色">
                 <button type="button" data-v="green" style="--c:#30d158" aria-pressed="true" aria-label="緑"></button>
                 <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="false" aria-label="青"></button>
+                <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="赤"></button>
+                <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="黄"></button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="lbl">右クリックの色</span>
+              <div class="swatches" data-ctl="rightColor" role="group" aria-label="右クリックの色">
+                <button type="button" data-v="green" style="--c:#30d158" aria-pressed="false" aria-label="緑"></button>
+                <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="true" aria-label="青"></button>
                 <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="赤"></button>
                 <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="黄"></button>
               </div>
@@ -365,7 +375,7 @@
     <section id="edit" class="feature-edit" aria-labelledby="edit-heading">
       <div class="wrap">
         <h2 id="edit-heading" class="h-sec"><span class="phrase">録画を開いて</span><span class="phrase">共有前に仕上げる</span></h2>
-        <p class="lead">「録画を編集…」で動画を開き、共有用に整えた結果を別のMP4として保存できます。</p>
+        <p class="lead">「録画を編集…」でテロップや画像を追加し、別のMP4として保存できます。プロジェクトを保存しておけば、後から編集を続けられます。</p>
         <div class="feature-details">
           <article class="feature-card">
             <h3>いらない区間をカット</h3>
@@ -454,6 +464,6 @@
       </nav>
     </div>
   </footer>
-  <script src="mac-lp.js?v=20261122-features" defer></script>
+  <script src="mac-lp.js?v=20261213-click-colors" defer></script>
 </body>
 </html>

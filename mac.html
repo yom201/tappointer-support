@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mac Screen Recorder with Audio &amp; Click Highlights | Tap Pointer</title>
-  <meta name="description" content="Record your Mac screen with microphone and system audio and a camera overlay. Zoom into details, trim recordings, and mask sensitive areas before sharing an MP4.">
+  <meta name="description" content="Record your Mac screen with audio and camera. Color-code left and right clicks, add text and images, save your project and export an MP4.">
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://tappointer.com/mac.html">
   <link rel="alternate" hreflang="en" href="https://tappointer.com/mac.html">
@@ -18,11 +18,11 @@
   <link rel="icon" type="image/png" href="assets/brand/mac-app-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mac Screen Recorder with Audio &amp; Click Highlights | Tap Pointer">
-  <meta property="og:description" content="Record your Mac screen with microphone and system audio and a camera overlay. Zoom into details, trim recordings, and mask sensitive areas before sharing an MP4.">
+  <meta property="og:description" content="Record your Mac screen with audio and camera. Color-code left and right clicks, add text and images, save your project and export an MP4.">
   <meta property="og:url" content="https://tappointer.com/mac.html">
   <meta property="og:image" content="https://tappointer.com/assets/screenshots/mac-pointer-en.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="mac-lp.css?v=20261122-editor-preview">
+  <link rel="stylesheet" href="mac-lp.css?v=20261213-click-colors">
   <script id="software-app" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "url": "https://tappointer.com/mac.html",
   "mainEntityOfPage": "https://tappointer.com/mac.html",
   "inLanguage": "en",
-  "description": "Record your Mac screen with microphone and system audio and a camera overlay. Zoom into details, trim recordings, and mask sensitive areas before sharing an MP4.",
+  "description": "Record your Mac screen with audio and camera. Color-code left and right clicks, add text and images, save your project and export an MP4.",
   "image": "https://tappointer.com/assets/screenshots/mac-pointer-en.jpg",
   "operatingSystem": "macOS 15 or later",
   "applicationCategory": "MultimediaApplication",
@@ -64,7 +64,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1 class="h-hero">Mac screen recorder <span class="grad">with audio</span></h1>
-          <p class="lead">Capture microphone and system audio while you highlight your cursor, clicks and drags. Save the recording with the effects included. You can now add your camera to the recording, too.</p>
+          <p class="lead">Show left and right clicks in different colors as you record your voice and system audio. Add text and images, then save the project to keep editing later.</p>
           <div class="chips">
             <span class="chip" style="--c: var(--cyan)"><i></i>Pointer spotlight</span>
             <span class="chip" style="--c: var(--green)"><i></i>Click effects</span>
@@ -81,6 +81,7 @@
           <p class="note"><a class="guide-link" href="#start">No iOS purchase needed. Try it for 7 days without a card.</a></p>
           <p class="note req">macOS 15 or later · Apple silicon and Intel</p>
           <div class="hero-feature-links">
+            <a class="guide-link" href="#edit">Add text and images to a recording</a>
             <a class="guide-link" href="#recording-guide">See the recording steps</a>
             <a class="guide-link" href="#claude-cursor">See the Chrome extension for Claude</a>
           </div>
@@ -144,23 +145,23 @@
         </div>
         <div class="styles">
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-ripple" data-script="style" data-opts='{"size":200,"trail":false,"left":"ripple","right":"ripple","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">Ripple + translucent circle</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-circle" data-script="style" data-opts='{"size":200,"trail":false,"left":"circle","right":"circle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">Translucent circle</div>
           </article>
           <article class="style-card reveal">
-            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#0a84ff","ref":380}'></canvas></div>
+            <div class="canvas-box"><span class="lr"><span>L</span><span>R</span></span><canvas class="fx" data-demo="style-labeled" data-script="style" data-opts='{"size":200,"trail":false,"left":"labeledCircle","right":"labeledCircle","color":"#30d158","rightColor":"#0a84ff","ref":380}'></canvas></div>
             <div class="cap">Circle with L/R</div>
           </article>
         </div>
         <div class="legend center reveal" style="justify-content:center">
-          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3"/></svg>Left click: solid outline</span>
+          <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#30d158" stroke-width="3"/></svg>Left click: solid outline</span>
           <span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="5 4"/></svg>Right click: dashed outline</span>
         </div>
-        <p class="note center">Set the left and right click effects independently. You can turn off the effect for either button.</p>
+        <p class="note center">Give each button its own color and effect. Try green for left clicks and blue for right clicks, or turn off either effect.</p>
       </div>
     </section>
 
@@ -170,7 +171,7 @@
         <div class="center reveal">
           <span class="kicker">Live playground</span>
           <h2 class="h-sec">Make it yours. <span class="grad">Try it here.</span></h2>
-          <p class="lead">Change the settings, then click, right-click or drag on the screen.</p>
+          <p class="lead">Choose a color for each button, then click, right-click or drag on the sample screen.</p>
         </div>
         <div class="play">
           <div class="mac reveal">
@@ -191,10 +192,19 @@
 
           <form class="panel reveal" onsubmit="return false">
             <div class="ctl">
-              <span class="lbl">Color</span>
-              <div class="swatches" data-ctl="color" role="group" aria-label="Color">
+              <span class="lbl">Left-click color</span>
+              <div class="swatches" data-ctl="color" role="group" aria-label="Left-click color">
                 <button type="button" data-v="green" style="--c:#30d158" aria-pressed="true" aria-label="Green"></button>
                 <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="false" aria-label="Blue"></button>
+                <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="Red"></button>
+                <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="Yellow"></button>
+              </div>
+            </div>
+            <div class="ctl">
+              <span class="lbl">Right-click color</span>
+              <div class="swatches" data-ctl="rightColor" role="group" aria-label="Right-click color">
+                <button type="button" data-v="green" style="--c:#30d158" aria-pressed="false" aria-label="Green"></button>
+                <button type="button" data-v="blue" style="--c:#0a84ff" aria-pressed="true" aria-label="Blue"></button>
                 <button type="button" data-v="red" style="--c:#ff453a" aria-pressed="false" aria-label="Red"></button>
                 <button type="button" data-v="yellow" style="--c:#ffd60a" aria-pressed="false" aria-label="Yellow"></button>
               </div>
@@ -365,7 +375,7 @@
     <section id="edit" class="feature-edit" aria-labelledby="edit-heading">
       <div class="wrap">
         <h2 id="edit-heading" class="h-sec">Get your recording ready to share</h2>
-        <p class="lead">Open a video with Edit Recording and save the finished edit as a separate MP4.</p>
+        <p class="lead">Use Edit Recording to add text and images, then export a separate MP4. Save the project to pick up where you left off.</p>
         <div class="feature-details">
           <article class="feature-card">
             <h3>Cut out unwanted sections</h3>
@@ -454,6 +464,6 @@
       </nav>
     </div>
   </footer>
-  <script src="mac-lp.js?v=20261122-features" defer></script>
+  <script src="mac-lp.js?v=20261213-click-colors" defer></script>
 </body>
 </html>
